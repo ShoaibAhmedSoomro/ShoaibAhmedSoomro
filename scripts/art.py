@@ -13,26 +13,26 @@ random.seed(7)
 
 
 # ---------- portrait: frames of the 3D character from the portfolio, turned into text ----------
-TONES = [(0.10, "%", "#4a3b70"), (0.24, "%", "#5b4a86"), (0.36, "=", "#6a51a6"), (0.46, "+", "#8f78d8"), (0.56, "*", "url(#g)"), (0.83, "#", "url(#g)"), (9, "@", "#d9ccff")]
+TONES = [(0.17, "%", "#332953"), (0.33, "%", "#4a3d78"), (0.47, "=", "#6b57ad"), (0.58, "+", "#8f79e0"), (0.67, "*", "#ab96f7"), (0.755, "#", "#c9baff"), (9, "@", "#ece6ff")]
 
 
 def portrait(i, cols, rows):
     """Text layers, one per tone. Dark areas keep solid characters, so black hair still shows on black."""
     im = Image.open(ROOT / f"frames/{i}.png").convert("RGBA")
     alpha = im.getchannel("A")
-    im = im.convert("RGB").filter(ImageFilter.MinFilter(3))  # thickens brows, eyes and mouth so they survive the shrink
+    im = im.convert("RGB").filter(ImageFilter.UnsharpMask(3, 160, 0))  # brows, eyes and beard must survive the shrink
     im.putalpha(alpha)
     im = im.resize((cols, rows), Image.LANCZOS)
     layers = {c: [[" "] * cols for _ in range(rows)] for c in [PINK] + [t[2] for t in TONES]}
     for y in range(rows):
-        fade = min(1, (rows - y) / (rows * 0.27))  # the shoulders dissolve
+        fade = min(1, (rows - y) / (rows * 0.2))  # the shoulders dissolve
         for x in range(cols):
             r, g, b, a = im.getpixel((x, y))
             if a < 110 or random.random() > fade * 1.25:
                 continue
             lum = (0.3 * r + 0.59 * g + 0.11 * b) / 255 * (0.55 + 0.45 * fade)
             ch, colour = next((c, f) for top, c, f in TONES if lum < top)
-            layers[PINK if r - g > 34 else colour][y][x] = ch
+            layers[PINK if lum > 0.38 and (r - g) / r > 0.4 else colour][y][x] = ch
     return {c: ["".join(r) for r in rs] for c, rs in layers.items()}
 
 
@@ -109,11 +109,11 @@ ALT = "Shoaib Ahmed, AI and Full-Stack Developer. An ASCII portrait of a 3D char
 
 
 def hero():
-    c1, b1 = head_turn(20, 24, 124, 60, 3.3, 5.6)
+    c1, b1 = head_turn(20, 24, 204, 99, 2.0, 3.4)
     c2, b2 = name(448, 48, 78, 11, 4.8, 7.4, 1)
     c3, b3 = facts(448, 247, 15.5, 23)
     (OUT / "hero.svg").write_text(svg(850, 384, ALT, b1 + b2 + b3, c1 + c2 + c3), "utf8")
-    c1, b1 = head_turn(20, 24, 115, 56, 3.3, 5.6)
+    c1, b1 = head_turn(20, 24, 190, 92, 2.0, 3.4)
     c2, b2 = name(28, 342, 76, 11, 4.8, 7.4, 1)
     c3, b3 = facts(28, 546, 16, 25)
     (OUT / "hero-mobile.svg").write_text(svg(420, 694, ALT, b1 + b2 + b3, c1 + c2 + c3), "utf8")
