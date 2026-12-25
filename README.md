@@ -59,7 +59,7 @@ It rebuilds itself every day from my real contributions.
 
 ```text
 2024-10  now      Asico Real Estate LLC, Dubai (remote)
-                  IT Infrastructure Engineer: servers, cloud, internal tools
+                  AI & Full-Stack Developer: internal tools, cloud, servers
 2024-03  2024-09  Freelance web developer, Sindh
 2023-01  2024-02  Pak Affairs, Islamabad: web developer
 2020-06  2022-12  ACT Group wind power plant: remote monitoring and control
